@@ -7,7 +7,7 @@ W, D = M["terreno"]["ancho"], 15
 TE, TI = M["muros"]["exterior"], M["muros"]["interior"]
 HAB = {"dormitorio", "suite", "oficina", "gimnasio", "living", "comedor"}
 FILL = dict(living="#efe3cd", comedor="#efe3cd", cocina="#e8d9bd", dormitorio="#ddc7a6", suite="#d2b48c",
-            oficina="#d9cdb4", gimnasio="#c9c2b4", bano="#cfdcdd", lavadero="#d5dada", vestidor="#ded3c3",
+            oficina="#d9cdb4", gimnasio="#c9c2b4", bano="#cfdcdd", toilette="#cfdcdd", lavadero="#d5dada", vestidor="#ded3c3",
             hall="#f4efe5", acceso="#f4efe5", escalera="#c8a97a", vacio="#2a2c30", patio="#8fa876")
 EPS = 1e-6
 
@@ -43,7 +43,7 @@ def validate(key, o):
                 if min(x1, u1) - max(x0, u0) > EPS and min(y1, v1) - max(y0, v0) > EPS:
                     err.append(f"{f}: {a['id']} se superpone con {b['id']}")
             mn = min(net(a["rect"]))
-            req = dict(dormitorio=2.7, suite=3.2, bano=1.1, escalera=2.1, cocina=3.0, living=4.0, oficina=2.6, gimnasio=2.6).get(a["tipo"], 0.9)
+            req = dict(dormitorio=2.7, suite=3.2, bano=1.1, toilette=1.1, escalera=2.1, cocina=3.0, living=4.0, oficina=2.6, gimnasio=2.6).get(a["tipo"], 0.9)
             if mn < req - EPS: err.append(f"{f} {a['nombre']}: lado libre {mn:.2f} m < {req}")
         if abs(area - W * D) > 0.01: err.append(f"{f}: los ambientes suman {area:.2f} m2 y no 150")
     edges = {}
@@ -72,6 +72,22 @@ def validate(key, o):
     nbed = types.count("dormitorio") + types.count("suite")
     if nbed != 4: err.append(f"{nbed} dormitorios")
     if types.count("bano") != 4: err.append(f"{types.count('bano')} baños")
+    if types.count("vestidor") != 4: err.append(f"{types.count('vestidor')} vestidores")
+    if types.count("toilette") != 1: err.append("falta toilette social")
+    doors = [(f, d) for f, fl in o["plantas"].items() for d in fl["puertas"] + fl["abiertos"]]
+    for bed, own in o["privados"].items():
+        f = next(f for f, r in floors.items() if bed in r)
+        group = {bed, *own}
+        got, todo = set(), [bed]
+        while todo:
+            n = todo.pop(); got.add(n)
+            for g, (a, b) in doors:
+                if g == f and n in (a, b):
+                    m = b if n == a else a
+                    if m in group and m not in got: todo.append(m)
+        if got != group: err.append(f"{bed}: baño o vestidor no conectado")
+        bath = own[1]
+        if any(g == f and bath in d and not set(d) <= group for g, d in doors): err.append(f"{bath}: no es privado de {bed}")
     for t in ("oficina", "gimnasio", "lavadero", "vestidor"):
         if t not in types: err.append(f"falta {t}")
     # escalera: dos tramos + descanso dentro de la caja
