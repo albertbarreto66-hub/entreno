@@ -1,0 +1,1232 @@
+{
+ "unidad": "m",
+ "convencion": "x: ancho, de izquierda a derecha mirando desde la calle. y: fondo desde el frente. Ambientes en coordenadas de la vivienda (y=0 en la fachada), medidas a eje o filo exterior.",
+ "estado": "ANTEPROYECTO CONCEPTUAL - no apto para construir. Medidas sujetas a mensura y normativa.",
+ "terreno": {
+  "ancho": 10,
+  "largo": 40
+ },
+ "implantacion": {
+  "acceso": [
+   0,
+   6
+  ],
+  "vivienda": [
+   6,
+   21
+  ],
+  "quincho": [
+   21,
+   26
+  ],
+  "patio": [
+   26,
+   40
+  ]
+ },
+ "alturas": {
+  "piso_a_piso": 3.0,
+  "libre": 2.7,
+  "doble": 5.7
+ },
+ "muros": {
+  "exterior": 0.2,
+  "interior": 0.12
+ },
+ "escalera": {
+  "tipo": "en U",
+  "contrahuellas": 17,
+  "contrahuella": 0.176,
+  "huella": 0.28,
+  "ancho_tramo": 1.05
+ },
+ "puerta_principal": {
+  "ancho": 1.2,
+  "alto": 2.7
+ },
+ "vehiculos": [
+  {
+   "rect": [
+    0.1,
+    0.6,
+    2.5,
+    5.4
+   ]
+  },
+  {
+   "rect": [
+    2.6,
+    0.6,
+    5.0,
+    5.4
+   ]
+  },
+  {
+   "rect": [
+    5.1,
+    0.6,
+    7.5,
+    5.4
+   ]
+  }
+ ],
+ "quincho": {
+  "rect": [
+   0,
+   21,
+   10,
+   26
+  ],
+  "equipos": [
+   {
+    "n": "Parrilla",
+    "rect": [
+     0,
+     21.3,
+     0.8,
+     22.7
+    ]
+   },
+   {
+    "n": "Cocina ext. + heladera",
+    "rect": [
+     0,
+     22.7,
+     0.8,
+     25.7
+    ]
+   },
+   {
+    "n": "Barra",
+    "rect": [
+     1.8,
+     22.4,
+     2.4,
+     24.8
+    ]
+   },
+   {
+    "n": "Pool 7 pies",
+    "rect": [
+     3.96,
+     23.0,
+     5.94,
+     23.99
+    ]
+   },
+   {
+    "n": "Sillones",
+    "rect": [
+     7.7,
+     22.0,
+     8.6,
+     25.0
+    ]
+   },
+   {
+    "n": "TV",
+    "rect": [
+     9.85,
+     22.6,
+     10,
+     24.4
+    ]
+   }
+  ],
+  "holgura_taco": 1.45
+ },
+ "patio": {
+  "piscina": [
+   5.3,
+   28.5,
+   8.8,
+   36.5
+  ],
+  "solarium": [
+   1.2,
+   28.5,
+   4.2,
+   34
+  ],
+  "mascotas": [
+   0,
+   37.2,
+   10,
+   40
+  ]
+ },
+ "opciones": {
+  "A": {
+   "nombre": "Jardín vertical",
+   "idea": "Dormitorio de huéspedes en planta baja, doble altura al fondo sobre el living y suite con balcón a la piscina.",
+   "plantas": {
+    "PB": {
+     "ambientes": [
+      {
+       "id": "d_izq",
+       "nombre": "Oficina",
+       "rect": [
+        0,
+        0,
+        3.4,
+        3.6
+       ],
+       "tipo": "oficina"
+      },
+      {
+       "id": "acceso",
+       "nombre": "Acceso",
+       "rect": [
+        3.4,
+        0,
+        6.4,
+        3.6
+       ],
+       "tipo": "acceso"
+      },
+      {
+       "id": "d_der",
+       "nombre": "Dormitorio 4",
+       "rect": [
+        6.4,
+        0,
+        10,
+        3.6
+       ],
+       "tipo": "dormitorio"
+      },
+      {
+       "id": "esc",
+       "nombre": "Escalera",
+       "rect": [
+        0,
+        3.6,
+        2.4,
+        7.1
+       ],
+       "tipo": "escalera"
+      },
+      {
+       "id": "hall",
+       "nombre": "Hall",
+       "rect": [
+        2.4,
+        3.6,
+        6.4,
+        7.1
+       ],
+       "tipo": "hall"
+      },
+      {
+       "id": "bano1",
+       "nombre": "Baño 1",
+       "rect": [
+        6.4,
+        3.6,
+        8.4,
+        7.1
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "lav",
+       "nombre": "Lavadero",
+       "rect": [
+        8.4,
+        3.6,
+        10,
+        7.1
+       ],
+       "tipo": "lavadero"
+      },
+      {
+       "id": "living",
+       "nombre": "Living",
+       "rect": [
+        0,
+        7.1,
+        6.4,
+        15
+       ],
+       "tipo": "living"
+      },
+      {
+       "id": "cocina",
+       "nombre": "Cocina",
+       "rect": [
+        6.4,
+        7.1,
+        10,
+        11
+       ],
+       "tipo": "cocina"
+      },
+      {
+       "id": "comedor",
+       "nombre": "Comedor",
+       "rect": [
+        6.4,
+        11,
+        10,
+        15
+       ],
+       "tipo": "comedor"
+      }
+     ],
+     "abiertos": [
+      [
+       "hall",
+       "acceso"
+      ],
+      [
+       "hall",
+       "living"
+      ],
+      [
+       "living",
+       "cocina"
+      ],
+      [
+       "living",
+       "comedor"
+      ],
+      [
+       "cocina",
+       "comedor"
+      ],
+      [
+       "esc",
+       "hall"
+      ]
+     ],
+     "puertas": [
+      [
+       "acceso",
+       "d_izq"
+      ],
+      [
+       "acceso",
+       "d_der"
+      ],
+      [
+       "hall",
+       "bano1"
+      ],
+      [
+       "cocina",
+       "lav"
+      ]
+     ]
+    },
+    "PA": {
+     "ambientes": [
+      {
+       "id": "dorm2",
+       "nombre": "Dormitorio 2",
+       "rect": [
+        0,
+        0,
+        3.3,
+        3.6
+       ],
+       "tipo": "dormitorio"
+      },
+      {
+       "id": "dorm3",
+       "nombre": "Dormitorio 3",
+       "rect": [
+        3.3,
+        0,
+        6.4,
+        3.6
+       ],
+       "tipo": "dormitorio"
+      },
+      {
+       "id": "gym",
+       "nombre": "Gimnasio",
+       "rect": [
+        6.4,
+        0,
+        10,
+        3.6
+       ],
+       "tipo": "gimnasio"
+      },
+      {
+       "id": "esc",
+       "nombre": "Escalera",
+       "rect": [
+        0,
+        3.6,
+        2.4,
+        7.1
+       ],
+       "tipo": "escalera"
+      },
+      {
+       "id": "estar",
+       "nombre": "Galería / estar",
+       "rect": [
+        0,
+        7.1,
+        5.6,
+        9
+       ],
+       "tipo": "hall"
+      },
+      {
+       "id": "vacio",
+       "nombre": "Vacío doble altura",
+       "rect": [
+        0,
+        9,
+        5.6,
+        15
+       ],
+       "tipo": "vacio"
+      },
+      {
+       "id": "vest",
+       "nombre": "Vestidor",
+       "rect": [
+        5.6,
+        7.1,
+        7.8,
+        10
+       ],
+       "tipo": "vestidor"
+      },
+      {
+       "id": "bano4",
+       "nombre": "Baño suite",
+       "rect": [
+        7.8,
+        7.1,
+        10,
+        10
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "suite",
+       "nombre": "Master suite",
+       "rect": [
+        5.6,
+        10,
+        10,
+        15
+       ],
+       "tipo": "suite"
+      },
+      {
+       "id": "hall",
+       "nombre": "Hall",
+       "rect": [
+        2.4,
+        3.6,
+        7.4,
+        7.1
+       ],
+       "tipo": "hall"
+      },
+      {
+       "id": "bano2",
+       "nombre": "Baño 2",
+       "rect": [
+        7.4,
+        3.6,
+        10,
+        5.35
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "bano3",
+       "nombre": "Baño 3",
+       "rect": [
+        7.4,
+        5.35,
+        10,
+        7.1
+       ],
+       "tipo": "bano"
+      }
+     ],
+     "abiertos": [
+      [
+       "esc",
+       "hall"
+      ],
+      [
+       "hall",
+       "estar"
+      ]
+     ],
+     "puertas": [
+      [
+       "hall",
+       "dorm2"
+      ],
+      [
+       "hall",
+       "dorm3"
+      ],
+      [
+       "hall",
+       "gym"
+      ],
+      [
+       "hall",
+       "bano2"
+      ],
+      [
+       "hall",
+       "bano3"
+      ],
+      [
+       "estar",
+       "vest"
+      ],
+      [
+       "vest",
+       "bano4"
+      ],
+      [
+       "vest",
+       "suite"
+      ]
+     ]
+    }
+   },
+   "balcon": [
+    5.6,
+    15,
+    10,
+    16.3
+   ]
+  },
+  "B": {
+   "nombre": "Cuatro arriba",
+   "idea": "Los cuatro dormitorios en planta alta, gimnasio en planta baja, doble altura central y suite al frente con balcón a la calle.",
+   "plantas": {
+    "PB": {
+     "ambientes": [
+      {
+       "id": "d_izq",
+       "nombre": "Oficina",
+       "rect": [
+        0,
+        0,
+        3.4,
+        3.6
+       ],
+       "tipo": "oficina"
+      },
+      {
+       "id": "acceso",
+       "nombre": "Acceso",
+       "rect": [
+        3.4,
+        0,
+        6.4,
+        3.6
+       ],
+       "tipo": "acceso"
+      },
+      {
+       "id": "d_der",
+       "nombre": "Gimnasio",
+       "rect": [
+        6.4,
+        0,
+        10,
+        3.6
+       ],
+       "tipo": "gimnasio"
+      },
+      {
+       "id": "esc",
+       "nombre": "Escalera",
+       "rect": [
+        0,
+        3.6,
+        2.4,
+        7.1
+       ],
+       "tipo": "escalera"
+      },
+      {
+       "id": "hall",
+       "nombre": "Hall",
+       "rect": [
+        2.4,
+        3.6,
+        6.4,
+        7.1
+       ],
+       "tipo": "hall"
+      },
+      {
+       "id": "bano1",
+       "nombre": "Baño 1",
+       "rect": [
+        6.4,
+        3.6,
+        8.4,
+        7.1
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "lav",
+       "nombre": "Lavadero",
+       "rect": [
+        8.4,
+        3.6,
+        10,
+        7.1
+       ],
+       "tipo": "lavadero"
+      },
+      {
+       "id": "living",
+       "nombre": "Living",
+       "rect": [
+        0,
+        7.1,
+        6.4,
+        15
+       ],
+       "tipo": "living"
+      },
+      {
+       "id": "cocina",
+       "nombre": "Cocina",
+       "rect": [
+        6.4,
+        7.1,
+        10,
+        11
+       ],
+       "tipo": "cocina"
+      },
+      {
+       "id": "comedor",
+       "nombre": "Comedor",
+       "rect": [
+        6.4,
+        11,
+        10,
+        15
+       ],
+       "tipo": "comedor"
+      }
+     ],
+     "abiertos": [
+      [
+       "hall",
+       "acceso"
+      ],
+      [
+       "hall",
+       "living"
+      ],
+      [
+       "living",
+       "cocina"
+      ],
+      [
+       "living",
+       "comedor"
+      ],
+      [
+       "cocina",
+       "comedor"
+      ],
+      [
+       "esc",
+       "hall"
+      ]
+     ],
+     "puertas": [
+      [
+       "acceso",
+       "d_izq"
+      ],
+      [
+       "acceso",
+       "d_der"
+      ],
+      [
+       "hall",
+       "bano1"
+      ],
+      [
+       "cocina",
+       "lav"
+      ]
+     ]
+    },
+    "PA": {
+     "ambientes": [
+      {
+       "id": "dorm2",
+       "nombre": "Dormitorio 2",
+       "rect": [
+        0,
+        0,
+        3.3,
+        3.6
+       ],
+       "tipo": "dormitorio"
+      },
+      {
+       "id": "vest",
+       "nombre": "Vestidor",
+       "rect": [
+        3.3,
+        0,
+        5.6,
+        1.8
+       ],
+       "tipo": "vestidor"
+      },
+      {
+       "id": "bano4",
+       "nombre": "Baño suite",
+       "rect": [
+        3.3,
+        1.8,
+        5.6,
+        3.6
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "suite",
+       "nombre": "Master suite",
+       "rect": [
+        5.6,
+        0,
+        10,
+        3.6
+       ],
+       "tipo": "suite"
+      },
+      {
+       "id": "esc",
+       "nombre": "Escalera",
+       "rect": [
+        0,
+        3.6,
+        2.4,
+        7.1
+       ],
+       "tipo": "escalera"
+      },
+      {
+       "id": "hall",
+       "nombre": "Hall",
+       "rect": [
+        2.4,
+        3.6,
+        7.4,
+        7.1
+       ],
+       "tipo": "hall"
+      },
+      {
+       "id": "bano2",
+       "nombre": "Baño 2",
+       "rect": [
+        7.4,
+        3.6,
+        10,
+        5.35
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "bano3",
+       "nombre": "Baño 3",
+       "rect": [
+        7.4,
+        5.35,
+        10,
+        7.1
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "estar",
+       "nombre": "Galería / estar",
+       "rect": [
+        0,
+        7.1,
+        10,
+        9
+       ],
+       "tipo": "hall"
+      },
+      {
+       "id": "dorm3",
+       "nombre": "Dormitorio 3",
+       "rect": [
+        0,
+        9,
+        3.2,
+        15
+       ],
+       "tipo": "dormitorio"
+      },
+      {
+       "id": "vacio",
+       "nombre": "Vacío doble altura",
+       "rect": [
+        3.2,
+        9,
+        6.4,
+        15
+       ],
+       "tipo": "vacio"
+      },
+      {
+       "id": "dorm4",
+       "nombre": "Dormitorio 4",
+       "rect": [
+        6.4,
+        9,
+        10,
+        15
+       ],
+       "tipo": "dormitorio"
+      }
+     ],
+     "abiertos": [
+      [
+       "esc",
+       "hall"
+      ],
+      [
+       "hall",
+       "estar"
+      ]
+     ],
+     "puertas": [
+      [
+       "hall",
+       "dorm2"
+      ],
+      [
+       "hall",
+       "suite"
+      ],
+      [
+       "suite",
+       "vest"
+      ],
+      [
+       "suite",
+       "bano4"
+      ],
+      [
+       "hall",
+       "bano2"
+      ],
+      [
+       "hall",
+       "bano3"
+      ],
+      [
+       "estar",
+       "dorm3"
+      ],
+      [
+       "estar",
+       "dorm4"
+      ]
+     ]
+    }
+   },
+   "balcon": [
+    5.6,
+    -1.2,
+    10,
+    0
+   ]
+  },
+  "C": {
+   "nombre": "Patio de luz",
+   "idea": "Patio lateral abierto al cielo que da luz y aire al centro de la casa. Dormitorio en planta baja y suite al jardín.",
+   "plantas": {
+    "PB": {
+     "ambientes": [
+      {
+       "id": "d_izq",
+       "nombre": "Dormitorio 4",
+       "rect": [
+        0,
+        0,
+        3.6,
+        3.6
+       ],
+       "tipo": "dormitorio"
+      },
+      {
+       "id": "acceso",
+       "nombre": "Acceso",
+       "rect": [
+        3.6,
+        0,
+        6.4,
+        3.6
+       ],
+       "tipo": "acceso"
+      },
+      {
+       "id": "d_der",
+       "nombre": "Oficina",
+       "rect": [
+        6.4,
+        0,
+        10,
+        3.6
+       ],
+       "tipo": "oficina"
+      },
+      {
+       "id": "esc",
+       "nombre": "Escalera",
+       "rect": [
+        0,
+        3.6,
+        2.4,
+        7.1
+       ],
+       "tipo": "escalera"
+      },
+      {
+       "id": "hall",
+       "nombre": "Hall",
+       "rect": [
+        2.4,
+        3.6,
+        5.6,
+        7.1
+       ],
+       "tipo": "hall"
+      },
+      {
+       "id": "bano1",
+       "nombre": "Baño 1",
+       "rect": [
+        5.6,
+        3.6,
+        8.4,
+        7.1
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "patio",
+       "nombre": "Patio de luz",
+       "rect": [
+        8.4,
+        3.6,
+        10,
+        7.1
+       ],
+       "tipo": "patio"
+      },
+      {
+       "id": "living",
+       "nombre": "Living",
+       "rect": [
+        0,
+        7.1,
+        6.4,
+        15
+       ],
+       "tipo": "living"
+      },
+      {
+       "id": "lav",
+       "nombre": "Lavadero",
+       "rect": [
+        6.4,
+        7.1,
+        10,
+        8.7
+       ],
+       "tipo": "lavadero"
+      },
+      {
+       "id": "cocina",
+       "nombre": "Cocina",
+       "rect": [
+        6.4,
+        8.7,
+        10,
+        12
+       ],
+       "tipo": "cocina"
+      },
+      {
+       "id": "comedor",
+       "nombre": "Comedor",
+       "rect": [
+        6.4,
+        12,
+        10,
+        15
+       ],
+       "tipo": "comedor"
+      }
+     ],
+     "abiertos": [
+      [
+       "hall",
+       "acceso"
+      ],
+      [
+       "hall",
+       "living"
+      ],
+      [
+       "living",
+       "cocina"
+      ],
+      [
+       "living",
+       "comedor"
+      ],
+      [
+       "cocina",
+       "comedor"
+      ],
+      [
+       "esc",
+       "hall"
+      ]
+     ],
+     "puertas": [
+      [
+       "acceso",
+       "d_izq"
+      ],
+      [
+       "acceso",
+       "d_der"
+      ],
+      [
+       "hall",
+       "bano1"
+      ],
+      [
+       "cocina",
+       "lav"
+      ]
+     ]
+    },
+    "PA": {
+     "ambientes": [
+      {
+       "id": "dorm2",
+       "nombre": "Dormitorio 2",
+       "rect": [
+        0,
+        0,
+        3.3,
+        3.6
+       ],
+       "tipo": "dormitorio"
+      },
+      {
+       "id": "dorm3",
+       "nombre": "Dormitorio 3",
+       "rect": [
+        3.3,
+        0,
+        6.2,
+        3.6
+       ],
+       "tipo": "dormitorio"
+      },
+      {
+       "id": "gym",
+       "nombre": "Gimnasio",
+       "rect": [
+        6.2,
+        0,
+        10,
+        3.6
+       ],
+       "tipo": "gimnasio"
+      },
+      {
+       "id": "esc",
+       "nombre": "Escalera",
+       "rect": [
+        0,
+        3.6,
+        2.4,
+        7.1
+       ],
+       "tipo": "escalera"
+      },
+      {
+       "id": "hall",
+       "nombre": "Hall",
+       "rect": [
+        2.4,
+        3.6,
+        7.1,
+        7.1
+       ],
+       "tipo": "hall"
+      },
+      {
+       "id": "bano2",
+       "nombre": "Baño 2",
+       "rect": [
+        7.1,
+        3.6,
+        8.4,
+        7.1
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "patio",
+       "nombre": "Patio de luz",
+       "rect": [
+        8.4,
+        3.6,
+        10,
+        7.1
+       ],
+       "tipo": "patio"
+      },
+      {
+       "id": "estar",
+       "nombre": "Galería / estar",
+       "rect": [
+        0,
+        7.1,
+        6.4,
+        9.6
+       ],
+       "tipo": "hall"
+      },
+      {
+       "id": "vacio",
+       "nombre": "Vacío doble altura",
+       "rect": [
+        0,
+        9.6,
+        6.4,
+        15
+       ],
+       "tipo": "vacio"
+      },
+      {
+       "id": "bano3",
+       "nombre": "Baño 3",
+       "rect": [
+        6.4,
+        7.1,
+        10,
+        8.5
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "vest",
+       "nombre": "Vestidor",
+       "rect": [
+        6.4,
+        8.5,
+        8.2,
+        10.8
+       ],
+       "tipo": "vestidor"
+      },
+      {
+       "id": "bano4",
+       "nombre": "Baño suite",
+       "rect": [
+        8.2,
+        8.5,
+        10,
+        10.8
+       ],
+       "tipo": "bano"
+      },
+      {
+       "id": "suite",
+       "nombre": "Master suite",
+       "rect": [
+        6.4,
+        10.8,
+        10,
+        15
+       ],
+       "tipo": "suite"
+      }
+     ],
+     "abiertos": [
+      [
+       "esc",
+       "hall"
+      ],
+      [
+       "hall",
+       "estar"
+      ]
+     ],
+     "puertas": [
+      [
+       "hall",
+       "dorm2"
+      ],
+      [
+       "hall",
+       "dorm3"
+      ],
+      [
+       "hall",
+       "gym"
+      ],
+      [
+       "hall",
+       "bano2"
+      ],
+      [
+       "estar",
+       "bano3"
+      ],
+      [
+       "estar",
+       "vest"
+      ],
+      [
+       "vest",
+       "bano4"
+      ],
+      [
+       "vest",
+       "suite"
+      ]
+     ]
+    }
+   },
+   "balcon": [
+    6.4,
+    15,
+    10,
+    16.3
+   ]
+  }
+ }
+}
