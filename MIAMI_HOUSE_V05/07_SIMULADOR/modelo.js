@@ -11,9 +11,9 @@ const R = (id, nombre, x0, z0, x1, z1, tipo, suite) => ({ id, nombre, rect: [x0,
 
 export function modelo(p) {
   const { W, L, casaAncho: CA, casaLargo: CL, pasillo, retiro } = p;
-  const hx0 = W - pasillo - CA, hx1 = W - pasillo, hz0 = retiro, hz1 = retiro + CL, amp = Math.max(p.ampliacion, 17.8 - CL, 6.2), ez = hz1 + amp; // mínimo para que cierren las suites del fondo
-  const ofi = Math.min(3.6, Math.max(2.6, CA - 3.6)), hx = hx1 - ofi, zs0 = hz0 + 4, zs1 = zs0 + 4.2, zm = ez - 5;
-  const a = d => hx0 + d, kx = W - 4.4, dm = a(6);
+  const ex0 = W - pasillo - CA, hx0 = 0, hx1 = W - pasillo, hz0 = retiro, hz1 = retiro + CL, amp = Math.max(p.ampliacion, 17.8 - CL, 6.2), ez = hz1 + amp; // mínimo para que cierren las suites del fondo
+  const ofi = Math.min(3.6, Math.max(2.6, hx1 - 3.6)), hx = hx1 - ofi, zs0 = hz0 + 4, zs1 = zs0 + 4.2, zm = ez - 5;
+  const a = d => hx0 + d, kx = W - 4.4, s = Math.max(0, ex0) / 2, d2e = Math.max(a(4.6), hx + 1), v2e = d2e + 2.4, dm = a(6 + s);
   const PB = { ambientes: [
     R('hall', 'Hall doble altura', hx0, hz0, hx, zs0, 'hall'), R('oficina', 'Oficina', hx, hz0, hx1, zs0, 'oficina'),
     R('esc', 'Escalera', hx0, zs0, a(2.4), zs1, 'escalera'), R('circ', 'Paso', a(2.4), zs0, hx1 - 2.2, zs1, 'circulacion'),
@@ -25,19 +25,20 @@ export function modelo(p) {
   const PA = { ambientes: [
     R('vacio', 'Doble altura', hx0, hz0, hx, zs0, 'vacio'), R('s2', 'Suite 2', hx, hz0, W, zs0, 'dormitorio', 's2'),
     R('esc', 'Escalera', hx0, zs0, a(2.4), zs1, 'escalera'), R('gal', 'Galería', a(2.4), zs0, a(3.6), zm, 'circulacion'),
-    R('d2', 'Paso suite 2', a(3.6), zs0, a(4.6), zs1, 'circulacion', 's2'), R('v2', 'Vestidor 2', a(4.6), zs0, a(7.2), zs1, 'vestidor', 's2'),
-    R('b2', 'Baño 2', a(7.2), zs0, W, zs1, 'bano', 's2'),
-    R('galb', 'Galería', a(3.6), zs1, a(7.4), zs1 + 1.1, 'circulacion'), R('v1', 'Vestidor master', hx0, zs1, a(2.4), zm, 'vestidor', 's1'),
-    R('b1', 'Baño master', a(3.6), zs1 + 1.1, a(6.4), zm, 'bano', 's1'), R('d3', 'Paso suite 3', a(6.4), zs1 + 1.1, a(7.4), zm, 'circulacion', 's3'),
-    R('v3', 'Vestidor 3', a(7.4), zs1, W, zs1 + (zm - zs1) / 2, 'vestidor', 's3'), R('b3', 'Baño 3', a(7.4), zs1 + (zm - zs1) / 2, W, zm, 'bano', 's3'),
+    R('d2', 'Paso suite 2', a(3.6), zs0, d2e, zs1, 'circulacion', 's2'), R('v2', 'Vestidor 2', d2e, zs0, v2e, zs1, 'vestidor', 's2'),
+    R('b2', 'Baño 2', v2e, zs0, W, zs1, 'bano', 's2'),
+    R('galb', 'Galería', a(3.6), zs1, a(7.4 + s), zs1 + 1.1, 'circulacion'), R('v1', 'Vestidor master', hx0, zs1, a(2.4), zm, 'vestidor', 's1'),
+    R('b1', 'Baño master', a(3.6), zs1 + 1.1, a(6.4 + s), zm, 'bano', 's1'), R('d3', 'Paso suite 3', a(6.4 + s), zs1 + 1.1, a(7.4 + s), zm, 'circulacion', 's3'),
+    R('v3', 'Vestidor 3', a(7.4 + s), zs1, W, zs1 + (zm - zs1) / 2, 'vestidor', 's3'), R('b3', 'Baño 3', a(7.4 + s), zs1 + (zm - zs1) / 2, W, zm, 'bano', 's3'),
     R('s1', 'Master suite', hx0, zm, dm, ez, 'master', 's1'), R('s3', 'Suite 3', dm, zm, W, ez, 'dormitorio', 's3')],
     abiertos: [['gal', 'galb'], ['gal', 'esc']],
     puertas: [['gal', 'd2'], ['d2', 's2'], ['d2', 'v2'], ['s2', 'b2'], ['galb', 'd3'], ['d3', 's3'], ['d3', 'v3'], ['s3', 'b3'], ['gal', 's1'], ['s1', 'v1'], ['s1', 'b1']] };
   const cz = [hz0, hz0 + CL / 2, hz1 - p.columna];
-  return { p, amp, hx0, hx1, hz0, hz1, ez, hx, zs0, zs1, zm, kx, dm, PB, PA,
+  const q1 = ez + 5, pz0 = q1 + 0.8, pz1 = Math.min(pz0 + 6, L - 0.8);
+  return { p, amp, ex0, s, d2e, v2e, hx0, hx1, hz0, hz1, ez, hx, zs0, zs1, zm, kx, dm, PB, PA,
     balcon: [hx0, ez, dm, ez + 1.2], cochera: [hx1, hz0, W, hz1],
     columnas: cz.flatMap(z => [[hx1 + 0.02, z], [W - p.columna - 0.02, z]]).map(([x, z]) => [x, z, x + p.columna, z + p.columna]),
-    gym: [W - 4, L - 5, W, L], quincho: [0, L - 5, W - 4, L], piscina: [W - 5, ez + 1.6, W - 1.5, Math.min(ez + 7.6, L - 6)], solarium: [W - 9.5, ez + 1.6, W - 5.6, Math.min(ez + 7.6, L - 6)],
+    gym: [0, L - 5, Math.min(4, W - 7.8), L], quincho: [0, ez, W, q1], piscina: [W - 4.6, pz0, W - 1.1, pz1], solarium: [W - 7.6, pz0, W - 5, pz1],
     // Construcciones secundarias actuales (ubicación aproximada según la imagen satelital). Se demuelen.
     secundarias: [[.50, .84, .94, 1, 2.6, 'galpón del fondo'], [.31, .82, .77, .94, 2.4, 'depósito'], [.53, .64, .93, .79, 2.3, 'cobertizo'], [.06, .675, .25, .775, 0.9, 'estructura azul'], [.66, .59, .83, .65, 1.4, 'instalación']]
       .map(([x0, z0, x1, z1, h, n]) => ({ rect: [x0 * W, z0 * L, x1 * W, z1 * L], h, nombre: n })) };
@@ -52,10 +53,10 @@ export const area = (r, t) => Math.max(0, r.rect[2] - r.rect[0] - t) * Math.max(
 
 export function validar(m) {
   const err = [], avisos = [], p = m.p;
-  if (m.hx0 < -1e-6) err.push('La casa más el pasillo superan el frente del terreno.');
-  if (p.casaAncho < 6.2) err.push('Con menos de 6,20 m de ancho no entran oficina, hall y escalera como están planteados.');
+  if (m.ex0 < -1e-6) err.push('La casa más el pasillo superan el frente del terreno.');
+  if (m.hx1 < 7.6) err.push('Con menos de 7,60 m de casa (ancho del lote menos pasillo derecho) no entran oficina, hall y escalera como están planteados.');
   if (p.casaLargo < 9.2) err.push('Con menos de 9,20 m de largo no entran el hall y la escalera.');
-  if (m.ez > p.L - 10) err.push('No queda lugar para jardín, piscina y quincho.');
+  if (m.ez > p.L - 11) err.push('No queda lugar para jardín, piscina y quincho.');
   if (p.W - 4.4 - m.hx0 < 4) err.push('El living del fondo queda de menos de 4 m de ancho.');
   if (p.W < 10.5) err.push('El diseño necesita al menos 10,50 m de frente.');
   if (!err.length) for (const f of ['PB', 'PA']) {
@@ -70,7 +71,7 @@ export function validar(m) {
   if (libre < 2.6) avisos.push(`Cochera: ${libre.toFixed(2)} m libres entre columnas. Insuficiente para abrir puertas.`);
   const autos = (p.retiro >= 5.3 ? 1 : 0) + Math.floor(p.casaLargo / 5.3);
   if (autos < 3) avisos.push(`Entran ${autos} autos en fila, no 3.`);
-  const jardin = p.L - m.ez; if (jardin < 12) avisos.push(`El fondo libre queda en ${jardin.toFixed(1)} m.`);
-  if (p.pasillo + p.casaAncho < p.W && m.hx0 < 3) avisos.push(`Lado izquierdo a ${m.hx0.toFixed(1)} m de la medianera: no se proyectan ventanas laterales (se exigen 3 m de vistas).`);
+  const jardin = p.L - m.quincho[3]; if (jardin < 8) avisos.push(`Detrás del quincho quedan ${jardin.toFixed(1)} m.`);
+  if (m.ex0 > 0.05) avisos.push(`La casa se ensancha ${m.ex0.toFixed(1)} m hasta la medianera izquierda: sin ventanas de ese lado, y hay que confirmar que se pueda construir sobre el límite.`);
   return { err, avisos, autos, libre, jardin };
 }

@@ -168,7 +168,7 @@ function walls(floor) {
         if (!ext) {
           if (open.has(A.id + '|' + B.id)) continue;
           if (A.tipo === 'vacio' && B.tipo === 'vacio') continue;
-          if ([A.tipo, B.tipo].includes('vacio') && [A.tipo, B.tipo].some(t => t === 'circulacion' || t === 'escalera')) { rail(layer, axis, c, s, e, y0); continue; }
+          if ([A.tipo, B.tipo].includes('vacio') && [A, B].some(r => (r.tipo === 'circulacion' || r.tipo === 'escalera') && !r.suite)) { rail(layer, axis, c, s, e, y0); continue; }
         }
         segs.push({ floor, axis, c, s, e, ext });
         let parts = [[s, e]];
@@ -394,22 +394,22 @@ function interiors() {
   closet('uf', hx0 + 1.84, zs1 + 0.12, hx0 + 2.34, zm - 0.1, U);
   soft('uf', leather, hx0 + 0.3, zs1 + 1.6, hx0 + 0.65, zs1 + 2.8, U + 0.3, U + 0.46, 0.06); collide(hx0 + 0.3, zs1 + 1.6, hx0 + 0.65, zs1 + 2.8, U, U + 0.5);
   mirrorPlane('uf', 0.8, 2.0, hx0 + 0.9, U + 1.15, zs1 + 0.066, 0); downlight('uf', hx0 + 1.2, zs1 + 1.2, U + A); downlight('uf', hx0 + 1.2, zm - 1.2, U + A); lamps.push([X(hx0 + 1.3), U + 2.3, zs1 + 2]);
-  const bx0 = hx0 + 3.6, bx1 = hx0 + 6.4, b0 = zs1 + 1.1;
+  const bx0 = hx0 + 3.6, bx1 = hx0 + 6.4 + m.s, b0 = zs1 + 1.1;
   shower('uf', bx0 + 0.07, bx1 - 0.07, b0 + 0.07, b0 + 1.45, U, b0 + 1.45); toilet('uf', bx1 - 0.06, 1, b0 + 1.95, U, true); toilet('uf', bx1 - 0.06, 1, b0 + 2.75, U, false);
   vanity('uf', bx0 + 0.06, -1, b0 + 1.65, zm - 0.5, U, 2); downlight('uf', (bx0 + bx1) / 2, b0 + 0.8, U + A); downlight('uf', (bx0 + bx1) / 2, zm - 1, U + A); lamps.push([X((bx0 + bx1) / 2), U + 2.3, b0 + 2]);
   /* suite 2 */
   const z2 = hz0 + 2.0;
   bed('uf', W - T - 0.02, z2, U, 1.8); tvWall('uf', hx, z2, U, 2.6); box('uf', rugM, W - 3.4, z2 - 1.4, W - 0.9, z2 + 1.4, U + 0.002, U + 0.014);
   downlight('uf', hx + 1.6, z2, U + A); downlight('uf', W - 1.6, z2, U + A); lamps.push([X(W - 2.5), U + 2.3, z2]);
-  closet('uf', hx0 + 7.2 - 0.56, zs0 + 0.12, hx0 + 7.2 - 0.06, zs1 - 0.1, U); downlight('uf', hx0 + 5.6, zs0 + 2, U + A);
-  { const a = hx0 + 7.2, z1 = zs1;
+  closet('uf', m.v2e - 0.56, zs0 + 0.12, m.v2e - 0.06, zs1 - 0.1, U); downlight('uf', hx0 + 5.6, zs0 + 2, U + A);
+  { const a = m.v2e, z1 = zs1;
     shower('uf', a + 0.07, W - T, z1 - 1.5, z1 - 0.07, U, z1 - 1.5); toilet('uf', W - T, 1, zs0 + 0.55, U, true); toilet('uf', W - T, 1, zs0 + 1.3, U, false); vanity('uf', W - T, 1, zs0 + 1.65, z1 - 1.65, U, 1);
     downlight('uf', a + 1.2, zs0 + 2, U + A); lamps.push([X(a + 1.3), U + 2.3, zs0 + 2]); }
   /* suite 3 */
   const z3 = ez - 2.3;
   bed('uf', W - T - 0.02, z3, U, 1.6); box('uf', black, dm + 0.06, z3 - 0.7, dm + 0.1, z3 + 0.7, U + 0.9, U + 1.7); box('uf', rugM, W - 3.2, z3 - 1.3, W - 0.9, z3 + 1.3, U + 0.002, U + 0.014);
   downlight('uf', dm + 1.2, z3, U + A); downlight('uf', W - 1.4, z3, U + A); lamps.push([X(W - 2), U + 2.3, z3]);
-  { const a = hx0 + 7.4, zh = zs1 + (zm - zs1) / 2;
+  { const a = hx0 + 7.4 + m.s, zh = zs1 + (zm - zs1) / 2;
     closet('uf', W - T - 0.5, zs1 + 0.1, W - T, zh - 0.1, U);
     shower('uf', a + 0.07, W - T, zh + 0.07, zh + 1.0, U, zh + 1.0); toilet('uf', W - T, 1, zh + 1.35, U, true); toilet('uf', W - T, 1, zh + 2.0, U, false); vanity('uf', a + 0.06, -1, zh + 1.15, zh + 1.95, U, 1);
     downlight('uf', (a + W) / 2, zs1 + 1, U + A); downlight('uf', (a + W) / 2, zh + 1.4, U + A); lamps.push([X((a + W) / 2), U + 2.3, zh + 1]); }
@@ -421,9 +421,7 @@ function interiors() {
 /* ---------- jardín, piscina, quincho, gimnasio y frente ---------- */
 function outdoor() {
   const { hx0, hx1, ez, hz0 } = m, W = P.W, L = P.L, Pz = m.piscina, q = m.quincho, gy = m.gym;
-  box('site', tile, 0, ez, W, ez + 1.4, -0.2, 0.001);
-  for (const [a, b, c, d] of [[0, ez + 1.4, Pz[0], q[1]], [Pz[2], ez + 1.4, W, q[1]], [Pz[0], ez + 1.4, Pz[2], Pz[1]], [Pz[0], Pz[3], Pz[2], q[1]]]) box('site', grass, a, b, c, d, -0.3, -0.02);
-  box('site', grass, 0, hz0, hx0, ez, -0.3, -0.02); for (let z = hz0 + 0.5; z < ez; z += 0.8) box('site', washed, hx0 / 2 - 0.3, z, hx0 / 2 + 0.3, z + 0.55, -0.02, 0.008);
+  for (const [a, b, c, d] of [[0, q[3], Pz[0], L], [Pz[2], q[3], W, L], [Pz[0], q[3], Pz[2], Pz[1]], [Pz[0], Pz[3], Pz[2], L]]) box('site', grass, a, b, c, d, -0.3, -0.02);
   box('site', grass, 0, 0, hx1, hz0, -0.3, -0.02); { const pc = W - 6.15 * (W / 12), hc = hx0 + 1.6, mid = hz0 * 0.5; box('site', washed, pc - 0.7, 0, pc + 0.7, mid, -0.02, 0.012); box('site', washed, Math.min(pc, hc) - 0.7, mid, Math.max(pc, hc) + 0.7, mid + 1.2, -0.02, 0.012); box('site', washed, hc - 0.7, mid + 1.2, hc + 0.7, hz0, -0.02, 0.012); }
   const so = m.solarium; box('site', stoneTop, so[0], so[1], so[2], so[3], -0.02, 0.03);
   for (const z of [so[1] + 1.2, so[1] + 3.2]) place('site', 'mid_century_lounge_chair', (so[0] + so[2]) / 2, z, 0.03, -Math.PI / 2, 1.0);
@@ -436,11 +434,11 @@ function outdoor() {
   // quincho nuevo (galería abierta)
   const [a0, b0, a1, b1] = q;
   box('site', concrete, a0, b0, a1, b1, -0.2, 0.002); box('site', tile, a0, b0, a1, b1, 0.002, 0.008);
-  box('site', warmGray, a0, b0, a1, b1, 2.85, 3.05); box('site', black, a0, b0 - 0.04, a1, b0, 2.85, 3.05);
-  for (const x of [a0 + 0.05, (a0 + a1) / 2, a1 - 0.17]) box('site', black, x, b0 + 0.04, x + 0.12, b0 + 0.16, 0, 2.85, { solid: true });
-  for (const z of [b0 + 0.5, b1 - 0.5]) box('site', glow, a0 + 0.5, z, a1 - 0.5, z + 0.04, 2.835, 2.848);
+  box('site', warmGray, a0, b0, a1, b1, 2.72, FH - 0.14); box('site', black, a0, b1, a1, b1 + 0.04, 2.72, FH - 0.14);
+  for (const x of [a0 + 0.05, (a0 + a1) / 2, a1 - 0.17]) box('site', black, x, b1 - 0.16, x + 0.12, b1 - 0.04, 0, 2.72, { solid: true });
+  for (const z of [b0 + 0.5, b1 - 0.5]) box('site', glow, a0 + 0.5, z, a1 - 0.5, z + 0.04, 2.705, 2.718);
   lamps.push([X(a0 + 2), 2.4, b0 + 2.5], [X(a1 - 2), 2.4, b0 + 2.5]);
-  box('site', stone, a0, b0 + 0.3, a0 + 0.8, b0 + 1.8, 0, 0.85, { solid: true }); box('site', stone, a0, b0 + 0.3, a0 + 0.25, b0 + 1.8, 0.85, 1.9); box('site', black, a0, b0 + 0.25, a0 + 0.85, b0 + 1.85, 1.75, 2.1); box('site', black, a0 + 0.05, b0 + 0.8, a0 + 0.45, b0 + 1.3, 2.1, 2.85);
+  box('site', stone, a0, b0 + 0.3, a0 + 0.8, b0 + 1.8, 0, 0.85, { solid: true }); box('site', stone, a0, b0 + 0.3, a0 + 0.25, b0 + 1.8, 0.85, 1.9); box('site', black, a0, b0 + 0.25, a0 + 0.85, b0 + 1.85, 1.75, 2.1); box('site', black, a0 + 0.05, b0 + 0.8, a0 + 0.45, b0 + 1.3, 2.1, 2.72);
   for (let z = b0 + 0.45; z < b0 + 1.7; z += 0.07) box('site', steel, a0 + 0.28, z, a0 + 0.75, z + 0.015, 1.02, 1.035); box('site', ember, a0 + 0.32, b0 + 0.55, a0 + 0.7, b0 + 1.55, 0.86, 0.9);
   box('site', lacq, a0, b0 + 1.8, a0 + 0.7, b0 + 3.8, 0, 0.86, { solid: true }); box('site', stoneTop, a0, b0 + 1.8, a0 + 0.75, b0 + 3.8, 0.86, 0.9); box('site', steel, a0, b0 + 3.85, a0 + 0.75, b0 + 4.6, 0, 1.85, { solid: true, round: 0.04 });
   box('site', lacq, a0 + 1.7, b0 + 1.4, a0 + 2.15, b0 + 3.6, 0, 1.02, { solid: true }); box('site', stoneTop, a0 + 1.6, b0 + 1.35, a0 + 2.25, b0 + 3.65, 1.02, 1.07, { round: 0.015 });
@@ -463,8 +461,8 @@ function outdoor() {
   box('site', black, g0 + 0.2, h0 + 1.8, g0 + 0.6, h0 + 3.8, 0.38, 0.44); collide(g0 + 0.2, h0 + 1.8, g0 + 0.6, h0 + 3.8, 0, 1);
   downlight('site', (g0 + g1) / 2, h0 + 1.4, 2.85); downlight('site', (g0 + g1) / 2, h0 + 3.6, 2.85); lamps.push([X((g0 + g1) / 2), 2.4, h0 + 2.5]);
   // vegetación
-  for (const [x, z, h] of [[0.7, ez + 1.9, 3.6], [W - 0.7, ez + 1.9, 4.2], [0.7, q[1] - 0.9, 4.4], [W - 0.7, q[1] - 0.9, 3.4], [so[0] - 0.4, so[3] - 0.3, 3.8], [0.7, 4.5, 3.2]]) palm(x, z, h);
-  for (let z = ez + 1.8; z < q[1]; z += 0.7) for (const x of [0.3, W - 0.3]) foliage(x, z, 0.3, 0.28, 0.32, 40, 0.28);
+  for (const [x, z, h] of [[0.7, q[3] + 0.9, 3.6], [W - 0.7, q[3] + 0.9, 4.2], [W - 0.7, L - 1.1, 4.4], [gy[2] + 0.7, L - 1.0, 3.6], [0.7, 4.5, 3.2]]) palm(x, z, h);
+  for (let z = q[3] + 0.4; z < L - 0.4; z += 0.7) { foliage(W - 0.3, z, 0.3, 0.28, 0.32, 40, 0.28); if (z < gy[1] - 0.3) foliage(0.3, z, 0.3, 0.28, 0.32, 40, 0.28); }
   for (let z = 0.8; z < hz0 - 0.5; z += 0.7) foliage(0.3, z, 0.3, 0.28, 0.32, 40, 0.28);
   for (let x = hx0 + 2.8; x < hx1 - 0.3; x += 0.6) foliage(x, hz0 - 0.45, 0.2, 0.28, 0.22, 34, 0.24);
   for (let x = 0.5; x < hx1 - 0.3; x += 0.6) if (x < hx0 + 0.7 || x > hx0 + 2.6) foliage(x, 0.55, 0.22, 0.28, 0.25, 34, 0.24);
@@ -552,7 +550,7 @@ function base() {
 
 /* ---------- estado actual (volúmenes aproximados) ---------- */
 function actual() {
-  const { hx0, hx1, hz0, hz1 } = m, W = P.W;
+  const { ex0: hx0, hx1, hz0, hz1 } = m, W = P.W;
   box('now', grass, 0, 0, W, P.L - 0.15, -0.3, -0.02); box('now', concrete, hx1, 0, W, hz1 + 4, -0.02, 0.004); box('now', concrete, hx0, hz1, hx1, hz1 + 4, -0.02, 0.004);
   box('now', oldPaint, hx0, hz0, hx1, hz1, 0, 3.0, { solid: true }); box('now', corrug, hx0 + 0.15, hz0 + 0.15, hx1 - 0.15, hz1 - 0.15, 3.0, 3.06);
   for (const [a, b, c, d] of [[hx0, hz0, hx1, hz0 + 0.15], [hx0, hz1 - 0.15, hx1, hz1], [hx0, hz0, hx0 + 0.15, hz1], [hx1 - 0.15, hz0, hx1, hz1]]) box('now', oldPaint, a, b, c, d, 3.0, 3.3);
@@ -566,14 +564,15 @@ function actual() {
 
 /* ---------- comparación ---------- */
 function compare() {
-  const { hx0, hx1, hz0, hz1 } = m, W = P.W, T = 0.2;
+  const { ex0: hx0, hx1, hz0, hz1 } = m, W = P.W, T = 0.2;
   box('cmp', concrete, 0, 0, W, P.L - 0.15, -0.3, -0.01);
   box('cmp', stoneTop, hx0, hz0, hx1, hz1, -0.01, 0.01);
   const onOld = s => { const [c0, c1, u0, u1] = s.axis === 0 ? [hx0, hx1, hz0, hz1] : [hz0, hz1, hx0, hx1]; return (Math.abs(s.c - c0) < 0.01 || Math.abs(s.c - c1) < 0.01) && s.s >= u0 - 0.01 && s.e <= u1 + 0.01; };
   const wallAt = (mat, s, y0, y1, t = T) => s.axis === 0 ? box('cmp', mat, s.c - t / 2, s.s, s.c + t / 2, s.e, y0, y1) : box('cmp', mat, s.s, s.c - t / 2, s.e, s.c + t / 2, y0, y1);
   for (const s of segs) if (s.floor === 'PB' && !onOld(s)) wallAt(cmpNew, s, 0, 1.1, s.ext ? T : 0.12);
   // perímetro existente: gris se conserva, rojo se abre
-  for (const s of [{ axis: 0, c: hx0, s: hz0, e: hz1 }, { axis: 0, c: hx1, s: hz0, e: hz1 }, { axis: 1, c: hz0, s: hx0, e: hx1 }]) wallAt(cmpOld, s, 0, 1.3);
+  wallAt(cmpDemo, { axis: 0, c: hx0, s: hz0, e: hz1 }, 0, 2.0);
+  for (const s of [{ axis: 0, c: hx1, s: hz0, e: hz1 }, { axis: 1, c: hz0, s: hx0, e: hx1 }]) wallAt(cmpOld, s, 0, 1.3);
   wallAt(cmpDemo, { axis: 1, c: hz1, s: hx0, e: hx1 }, 0, 2.0);
   for (const s of segs) if (s.floor === 'PA') wallAt(cmpUp, s, FH, FH + 2.2, 0.12);
   for (const [a, b, c, d] of m.columnas) box('cmp', cmpCol, a - 0.03, b - 0.03, c + 0.03, d + 0.03, 0, FH);
@@ -679,9 +678,9 @@ function lugares() {
     bmaster: ['Baño master', () => look_(hx0 + 5.8, zs1 + 2.6, U, hx0 + 3.6, zm - 0.9, -0.3)],
     s2: ['Suite 2', () => look_(hx + 0.8, hz0 + 3.4, U, W - 1.5, hz0 + 1.0, -0.18)],
     s3: ['Suite 3', () => look_(dm + 0.7, zm + 0.7, U, W - 1.2, ez - 1.6, -0.2)],
-    quincho: ['Quincho', () => look_(q_[2] - 0.8, q_[1] - 0.8, 0, q_[0] + 1.5, q_[1] + 3, -0.08)],
+    quincho: ['Quincho', () => look_(kx - 0.6, q_[1] + 0.5, 0, 1.5, q_[3] - 1.0, -0.14)],
     gym: ['Gimnasio', () => look_(g[0] + 0.9, g[1] + 0.6, 0, g[2] - 1.2, g[3], -0.15)],
-    jardin: ['Jardín y piscina', () => look_(1.4, ez + 0.9, 0, W - 3, L - 7, -0.12)],
+    jardin: ['Jardín y piscina', () => look_(2.2, q_[3] + 0.3, 0, W - 3, L - 3, -0.14)],
   };
 }
 function sync() {
@@ -720,11 +719,11 @@ function planSVG(which) {
   let s = '', vb;
   const names = { hall: '#efe6d3', oficina: '#d9cdb4', living: '#efe3cd', cocina: '#e8d9bd', dormitorio: '#ddc7a6', master: '#d2b48c', bano: '#cfdcdd', toilette: '#cfdcdd', lavadero: '#d5dada', vestidor: '#ded3c3', circulacion: '#f6f1e6', escalera: '#c8a97a', vacio: '#a8a8ad' };
   if (which === 'lote') {
-    s += Rc([0, 0, W, L], '#a9bd8f') + Rc([m.hx1, 0, W, m.hz1], '#cfcabf') + Rc([m.hx0, m.hz0, W, m.ez], '#ddc7a6') + Rc([m.hx0, m.hz0, m.hx1, m.hz1], 'none', 'stroke="#222" stroke-width="3" stroke-dasharray="6 4"');
+    s += Rc([0, 0, W, L], '#a9bd8f') + Rc([m.hx1, 0, W, m.hz1], '#cfcabf') + Rc([m.hx0, m.hz0, W, m.ez], '#ddc7a6') + Rc([m.ex0, m.hz0, m.hx1, m.hz1], 'none', 'stroke="#222" stroke-width="3" stroke-dasharray="6 4"');
     s += Rc(m.quincho, '#c8a97a') + Rc(m.gym, '#c9c2b4') + Rc(m.piscina, '#6fc0d8') + Rc(m.solarium, '#eadfca');
     for (const c of m.columnas) s += Rc(c, '#2f6fd6', '');
-    s += T((m.hx0 + W) / 2, m.hz1 - 4, 'VIVIENDA', 13) + T((m.hx0 + m.hx1) / 2, m.hz1 - 3, '(punteado: casa existente)', 9) + T((m.quincho[0] + m.quincho[2]) / 2, L - 2.4, 'Quincho', 12) + T(W - 2, L - 2.4, 'Gimnasio', 11) + T((m.piscina[0] + m.piscina[2]) / 2, m.piscina[1] + 3, 'Piscina', 11) + T((m.solarium[0] + m.solarium[2]) / 2, m.solarium[1] + 3, 'Solárium', 10) + T((m.hx1 + W) / 2, m.hz0 + 3, 'Cochera', 10);
-    s += cota(0, W, -.6) + cota(0, L, -.6, true) + cota(0, m.hz0, W + 1, true) + cota(m.hz0, m.hz1, W + 1, true) + cota(m.hz1, m.ez, W + 1, true) + cota(m.ez, L, W + 1, true) + cota(0, m.hx0, m.hz0 - .4) + cota(m.hx0, m.hx1, m.hz0 - .4) + cota(m.hx1, W, m.hz0 - .4) + T(W / 2, L + .8, '▾ fondo · calle arriba ▴', 11);
+    s += T((m.hx0 + W) / 2, m.hz1 - 4, 'VIVIENDA', 13) + T((m.ex0 + m.hx1) / 2, m.hz1 - 3, '(punteado: casa existente)', 9) + T((m.quincho[0] + m.quincho[2]) / 2, L - 2.4, 'Quincho', 12) + T(W - 2, L - 2.4, 'Gimnasio', 11) + T((m.piscina[0] + m.piscina[2]) / 2, m.piscina[1] + 3, 'Piscina', 11) + T((m.solarium[0] + m.solarium[2]) / 2, m.solarium[1] + 3, 'Solárium', 10) + T((m.hx1 + W) / 2, m.hz0 + 3, 'Cochera', 10);
+    s += cota(0, W, -.6) + cota(0, L, -.6, true) + cota(0, m.hz0, W + 1, true) + cota(m.hz0, m.hz1, W + 1, true) + cota(m.hz1, m.ez, W + 1, true) + cota(m.ez, L, W + 1, true) + (m.ex0 > 0.05 ? cota(0, m.ex0, m.hz0 - .4) : '') + cota(m.ex0, m.hx1, m.hz0 - .4) + cota(m.hx1, W, m.hz0 - .4) + T(W / 2, L + .8, '▾ fondo · calle arriba ▴', 11);
     vb = `${-1.6 * k} ${-1.4 * k} ${(W + 3.4) * k} ${(L + 2.6) * k}`;
   } else {
     const fl = m[which], done = {};
@@ -845,7 +844,7 @@ function roomName() {
   if (r) { const a = r.tipo === 'living' ? m.PB.ambientes.filter(q_ => q_.tipo === 'living').reduce((s, q_) => s + area(q_, P.muro * 0.8), 0) : area(r, P.muro * 0.8);
     return `${r.nombre} · ${fm(a, 1)} m² · techo ${fm(r.tipo === 'hall' || r.tipo === 'vacio' ? FH + P.altura : P.altura)} m`; }
   if (inR(m.quincho)) return 'Quincho'; if (inR(m.gym)) return 'Gimnasio'; if (me.y > 2) return 'Balcón';
-  if (z < m.hz1 && mx > m.hx1) return 'Cochera lateral'; if (z < m.hz0) return 'Jardín delantero'; if (mx < m.hx0) return 'Paso lateral'; return 'Jardín y piscina';
+  if (z < m.hz1 && mx > m.hx1) return 'Cochera lateral'; if (z < m.hz0) return 'Jardín delantero'; return 'Jardín y piscina';
 }
 
 /* ---------- bucle ---------- */
