@@ -32,22 +32,26 @@ input{width:74px;font-size:16px;padding:8px;border-radius:8px;border:1px solid #
 label.col{flex-wrap:wrap}label.col input{width:100%;text-align:left}
 p.w{color:#e8a04a}p.e{color:#ff8b7b}p.ok{color:#86c98a}
 #hide{z-index:1}
+#camui{display:none;position:fixed;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;z-index:2}#camname{color:#fff;font:600 14px ui-monospace,Menlo,monospace;text-shadow:0 1px 3px #000;margin-bottom:8px}
+body.cam #camui{display:block}body.cam #joy,body.cam #note,body.cam #where{display:none}
 </style></head><body>
 <div id="load"><div>MIAMI HOUSE<br><br><span id="pct">cargando…</span><br><br><small>La primera vez descarga unos 25 MB.<br>Conviene usar Wi-Fi.</small></div></div>
 <div id="top">
 <div class="row"><button id="m_act">Actual</button><button id="m_proy">Proyecto</button><button id="m_cmp">Comparar</button></div>
 <div class="row"><select id="goto" aria-label="Ir a un lugar"><option value="">Ir a…</option></select><button id="bDrone">Aérea</button><button id="bPB">P. baja</button><button id="bPA">P. alta</button></div>
 <div class="row"><button id="bPlan">Planos</button><button id="bMed">Medidas</button><button id="bMedir">Medir</button><button id="bNight">Noche</button><button id="bQual">Calidad: media</button></div>
+<div class="row"><button id="bCam">Cámaras</button><button id="bRejas">Rejas: abiertas</button></div>
 <div id="dist"></div>
 <div id="legend"><i style="background:#8d8f93"></i>existente<i style="background:#e58a2b"></i>nuevo<i style="background:#d23b33"></i>demolición<i style="background:#2f6fd6"></i>columnas y vigas<br>Muros interiores actuales: sin relevar. Los muros rojos (fondo e izquierda de la casa) pueden ser portantes, y el techo actual también se reemplaza.</div>
 </div>
+<div id="camui"><div id="camname"></div><button id="camout">Salir</button><button id="camnext">Siguiente cámara</button></div>
 <div id="joy"><div id="knob"></div></div>
 <div class="sheet" id="plans"><div class="bar"><button data-plan="PB">Planta baja</button><button data-plan="PA">Planta alta</button><button data-plan="lote">Lote</button><button class="close">Cerrar</button></div><div id="plansvg"></div><p><small>Superficies aproximadas. No es un plano constructivo.</small></p></div>
 <div class="sheet" id="medidas"><div class="bar"><button id="aplicar">Aplicar</button><button id="restaurar">Restaurar</button><button class="close">Cerrar</button></div>
 <h2>Medidas reales</h2><div id="form"></div><div id="avisos"></div>
 <h2>Qué medir con cinta o láser</h2><ol>
 <li>Frente, fondo, los dos largos y las dos diagonales del terreno.</li><li>Ancho y largo exteriores de la casa.</li><li>Ancho libre del pasillo en tres puntos (frente, medio y fondo).</li><li>Distancia de la línea municipal al frente de la casa.</li><li>Separación a la medianera izquierda.</li><li>Altura interior y espesor de paredes.</li><li>Cada ambiente actual: largo, ancho, puertas y ventanas.</li><li>Posición del tronco del árbol respecto del portón.</li></ol>
-<h2>Pendiente de profesionales</h2><p>Mensura, estado de la casa, fundaciones, cálculo de columnas, vigas y losa, demolición, medianeras, retiros, altura del muro de frente, ventilación y normativa de San Isidro.</p></div>
+<h2>Seguridad propuesta</h2><ul><li>Cerco eléctrico con carteles en frente, medianeras y fondo.</li><li>6 cámaras con grabador y respaldo de energía.</li><li>Rejas en ventanas y ventanales de planta baja (corredizas, se abren desde adentro).</li><li>Puerta blindada de la cochera a la casa, alarma con sensores, sirena y focos con sensor de movimiento.</li><li>Tablero eléctrico con térmicas, disyuntor y puesta a tierra.</li></ul><p><small>El cerco, la electricidad y la alarma los instala un matriculado. Las rejas deben permitir salir rápido ante un incendio.</small></p><h2>Pendiente de profesionales</h2><p>Mensura, estado de la casa, fundaciones, cálculo de columnas, vigas y losa, demolición, medianeras, retiros, altura del muro de frente, ventilación y normativa de San Isidro.</p></div>
 <button id="act">Abrir puerta</button><button id="hide">⛶</button><div id="note"></div><div id="where"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="app.js"></script>

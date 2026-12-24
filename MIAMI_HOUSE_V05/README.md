@@ -8,3 +8,5 @@ ampliar al fondo, sobre el pasillo derecho y hasta la medianera izquierda, con e
 - `07_SIMULADOR/fetch_assets.py`: baja texturas y modelos CC0 de Poly Haven.
 
 Reemplaza a `../MIAMI_HOUSE_V04`, que se conserva. Repositorio público: no agregar fotos, imágenes satelitales, ubicación ni presupuesto.
+
+Seguridad: rejas en planta baja, cerco eléctrico, seis cámaras con sus vistas, alarma, focos con sensor y tablero.

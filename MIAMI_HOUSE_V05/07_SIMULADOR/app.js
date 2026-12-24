@@ -208,7 +208,8 @@ function leaf(layer, { x0, x1, z, along, y0, h, mat, slide, label, handle = true
 }
 function opening(layer, h, y0) {
   const T = P.muro, z = h.axis === 1 ? (Math.abs(h.c - m.hz0) < EPS ? h.c + T / 2 : Math.abs(h.c - m.ez) < EPS ? h.c - T / 2 : h.c) : h.c, along = h.axis === 1 ? 'x' : 'z';
-  if (h.kind === 'door') { leaf(layer, { x0: h.a, x1: h.b, z, along, y0, h: 2.18, mat: walnut, label: 'puerta' }); return; }
+  const ext = layer === 'gf' ? afuera(h) : null;
+  if (h.kind === 'door') { leaf(layer, { x0: h.a, x1: h.b, z, along, y0, h: 2.18, mat: ext ? black : walnut, label: ext ? 'puerta blindada' : 'puerta' }); return; }
   if (h.kind === 'main') { leaf(layer, { x0: h.a, x1: h.b, z, along, y0, h: h.head, mat: black, label: 'puerta principal', t: 0.08 }); return; }
   const n = Math.max(1, Math.round((h.b - h.a) / 1.4)), w = (h.b - h.a) / n, hh = h.head - h.sill;
   if (h.kind === 'window') {
@@ -216,10 +217,12 @@ function opening(layer, h, y0) {
     for (let i = 0; i <= n; i++) box(layer, black, h.a + i * w - 0.025, z - 0.05, h.a + i * w + 0.025, z + 0.05, y0 + h.sill, y0 + h.head);
     for (const y of [h.sill, h.head - 0.05]) box(layer, black, h.a, z - 0.05, h.b, z + 0.05, y0 + y, y0 + y + 0.05);
     collide(h.a, z - 0.08, h.b, z + 0.08, y0, y0 + h.head);
+    if (ext) rejaFija(h, y0, ext);
   } else for (let i = 0; i < n; i++) {
     const zz = z + (i % 2 ? 0.035 : -0.035);
     const d = leaf(layer, { x0: h.a + i * w, x1: h.a + (i + 1) * w, z: zz, along, y0: y0 + h.sill, h: hh, mat: glass, slide: true, label: 'ventanal' });
     d.dir = (i < n / 2 ? -1 : 1) * (along === 'x' ? 1 : -1); d.dist = d.w * 0.92; if (n > 2 && (i === 0 || i === n - 1)) d.label = null;
+    if (ext) rejaCorrediza(h, y0, ext, h.a + i * w, h.a + (i + 1) * w, zz, along, hh, d);
   }
 }
 
@@ -587,7 +590,7 @@ const columnasExistentes = () => String(P.colExist || '').split(';').map(s => s.
 /* ---------- armado ---------- */
 function clearAll() {
   for (const g of Object.values(layers)) for (const o of [...g.children]) { g.remove(o); if (o.userData.mirror) { o.dispose(); o.geometry.dispose(); } else o.traverse(c => c.userData.own && c.geometry.dispose()); }
-  colliders.length = 0; doors.length = 0; lamps.length = 0; segs = []; for (const k of Object.keys(batch)) delete batch[k];
+  colliders.length = 0; doors.length = 0; rejas = []; cams = []; lamps.length = 0; segs = []; for (const k of Object.keys(batch)) delete batch[k];
 }
 function flush() {
   for (const { layer, mat, list } of Object.values(batch)) {
@@ -600,11 +603,88 @@ function build() {
   const model = modelo(P), v = validar(model); if (v.err.length) return v;
   clearAll(); gen++; m = model; FH = P.altura + 0.3; RISE = FH / 17; CX = P.W / 2;
   curMode = undefined; base();
-  curMode = 'proy'; walls('PB'); walls('PA'); shell(); interiors(); outdoor();
+  curMode = 'proy'; walls('PB'); walls('PA'); shell(); interiors(); outdoor(); seguridad();
   curMode = 'act'; actual();
   curMode = undefined; compare();
   flush(); return v;
 }
+
+/* ---------- seguridad: rejas, cerco eléctrico, cámaras, alarma ---------- */
+let rejas = [], cams = [], rejasCerradas = false, cctv = null;
+const rojo = new THREE.MeshBasicMaterial({ color: 0xff2a20 }), amarillo = std(0xf2c318, 0.6), alambre = std(0xc9ccd2, 0.35, 0.85);
+/* hacia dónde queda el exterior de una abertura: null si es interior */
+function afuera(h) {
+  if (h.axis === 1) return Math.abs(h.c - m.hz0) < EPS ? -1 : Math.abs(h.c - m.ez) < EPS ? 1 : null;
+  return Math.abs(h.c - m.hx1) < EPS && h.a < m.hz1 ? 1 : null;
+}
+function rejaFija(h, y0, dir) {
+  const d = (h.axis === 1 ? h.c + (dir < 0 ? 0 : 0) : h.c) + dir * 0.13, n = Math.ceil((h.b - h.a) / 0.12);
+  const barra = (a, b, c0, c1) => h.axis === 1 ? box('gf', black, a, d - 0.012, b, d + 0.012, y0 + c0, y0 + c1) : box('gf', black, d - 0.012, a, d + 0.012, b, y0 + c0, y0 + c1);
+  for (let i = 0; i <= n; i++) { const p = h.a + (h.b - h.a) * i / n; barra(p - 0.009, p + 0.009, h.sill, h.head); }
+  for (const y of [h.sill, (h.sill + h.head) / 2, h.head - 0.04]) barra(h.a, h.b, y, y + 0.04);
+}
+function rejaCorrediza(h, y0, dir, x0, x1, z, along, hh, glassLeaf) {
+  const d = leaf('gf', { x0, x1, z: z + dir * 0.13, along, y0: y0 + h.sill, h: hh, mat: black, slide: true, label: null, handle: false });
+  const w = x1 - x0, gs = [], bar = (bw, bh, px, py) => { const g = new THREE.BoxGeometry(bw, bh, 0.025); g.translate(px, py, 0); gs.push(g); };
+  for (let i = 0; i <= Math.ceil(w / 0.13); i++) bar(0.018, hh, -w / 2 + w * i / Math.ceil(w / 0.13), hh / 2);
+  for (const y of [0.04, hh * 0.45, hh - 0.04]) bar(w, 0.045, 0, y);
+  d.mesh.traverse(c => c.userData.own && c.geometry.dispose()); d.mesh.clear();
+  const me_ = new THREE.Mesh(mergeGeometries(gs), black); me_.userData.own = true; d.mesh.add(me_); gs.forEach(g => g.dispose());
+  d.dir = glassLeaf.dir; d.dist = glassLeaf.dist;
+  d.open = d.target = rejasCerradas ? 0 : 1; d.col.off = !rejasCerradas; d.mesh.position.x = d.baseX + (d.dir || 1) * d.dist * d.open;
+  rejas.push(d);
+}
+function camara(layer, nombre, pos, mira) {
+  const p = new THREE.Vector3(X(pos[0]), pos[1], pos[2]), t = new THREE.Vector3(X(mira[0]), mira[1], mira[2]);
+  const g = new THREE.Group(); g.position.copy(p); g.lookAt(t);
+  const parte = (geo, mt, z) => { const o = new THREE.Mesh(geo, mt); o.userData.own = true; o.position.z = z; g.add(o); return o; };
+  parte(new THREE.BoxGeometry(0.13, 0.12, 0.24), white, 0);
+  parte(new THREE.CylinderGeometry(0.043, 0.043, 0.04, 14), black, 0.135).rotation.x = Math.PI / 2;
+  parte(new THREE.SphereGeometry(0.014, 8, 8), rojo, 0.125).position.set(0.045, 0.04, 0.125);
+  layers[layer].add(g); cams.push({ nombre, p, t });
+}
+function cerco(axis, c, s, e, y) { // postes y 5 hilos sobre el muro
+  const at = (a, b, y0, y1, mt, g) => axis === 0 ? box('site', mt, c - g, a, c + g, b, y0, y1) : box('site', mt, a, c - g, b, c + g, y0, y1);
+  for (let p = s; p <= e + 0.01; p += (e - s) / Math.max(1, Math.round((e - s) / 1.6))) at(p - 0.015, p + 0.015, y, y + 0.75, black, 0.015);
+  for (let k = 1; k <= 5; k++) at(s, e, y + k * 0.14, y + k * 0.14 + 0.008, alambre, 0.004);
+}
+function foco(x, y, z) { box('site', black, x - 0.11, z - 0.05, x + 0.11, z + 0.05, y, y + 0.14); box('site', glow, x - 0.09, z - 0.056, x + 0.09, z + 0.056, y + 0.02, y + 0.05); lamps.push([X(x), y - 0.2, z]); }
+function seguridad() {
+  const { hx0, hz0, ez } = m, W = P.W, L = P.L, H = P.fachada;
+  cerco(1, 0.12, 0.1, W - 0.1, H + 0.07);
+  for (const x of [-0.07, W + 0.07]) { cerco(0, x, 0.3, hz0 - 0.1, 2.4); cerco(0, x, ez + 0.1, L - 0.1, 2.4); }
+  cerco(1, L - 0.07, 0.1, W - 0.1, 2.4);
+  const cartel = lienzo(256, 160, g => { g.fillStyle = '#f2c318'; g.fillRect(0, 0, 256, 160); g.fillStyle = '#111'; g.textAlign = 'center'; g.font = 'bold 30px Helvetica,Arial'; g.fillText('⚡ PELIGRO', 128, 52); g.fillText('CERCO', 128, 98); g.fillText('ELÉCTRICO', 128, 134); });
+  const cm = new THREE.MeshBasicMaterial({ map: cartel });
+  for (const x of [0.55, W - 0.55]) { const g = new THREE.PlaneGeometry(0.34, 0.21); g.rotateY(Math.PI); g.translate(X(x), H - 0.3, -0.016); push('site', cm, g); }
+  // sirena con baliza y focos con sensor
+  box('site', white, W * 0.3 - 0.14, -0.08, W * 0.3 + 0.14, 0, H - 0.45, H - 0.25); box('site', rojo, W * 0.3 - 0.1, -0.09, W * 0.3 + 0.1, -0.08, H - 0.31, H - 0.27);
+  foco(1.2, 2.7, hz0 - 0.08); foco(W - 0.5, 2.7, hz0 - 0.08); foco(1.0, 2.45, ez + 0.1); foco(W - 1.0, 2.45, ez + 0.1); foco(W - 0.4, 2.45, L - 0.25);
+  camara('site', 'Vereda y puerta', [0.35, H - 0.55, -0.8], [W * 0.7, 0, -2.6]);
+  camara('site', 'Portón y cochera', [W - 0.25, 2.55, hz0 - 0.2], [W - 3.2, 0.5, 0.4]);
+  camara('site', 'Jardín delantero', [0.25, 3.1, 0.5], [W * 0.55, 0.6, hz0]);
+  camara('site', 'Quincho', [0.3, 2.55, ez + 0.25], [W * 0.65, 0.4, ez + 4.2]);
+  camara('site', 'Fondo y piscina', [W - 2.0, 3.1, L - 0.3], [3, 0.3, ez + 3]);
+  const h = m.PB.ambientes[0].rect;
+  camara('gf', 'Hall de entrada', [h[2] - 0.35, 2.6, h[3] - 0.3], [h[0] + 0.6, 0.6, h[1] + 0.4]);
+  // teclado de alarma, sensores de movimiento, tablero eléctrico y respaldo
+  const kz = (h[1] + h[3]) / 2; box('gf', black, hx0 + 0.1, kz - 0.09, hx0 + 0.13, kz + 0.09, 1.25, 1.5); box('gf', screen, hx0 + 0.13, kz - 0.065, hx0 + 0.134, kz + 0.065, 1.38, 1.47); box('gf', rojo, hx0 + 0.13, kz - 0.01, hx0 + 0.135, kz + 0.01, 1.29, 1.31);
+  for (const r of m.PB.ambientes) if (/living|cocina|hall|oficina/i.test(r.nombre || r.tipo)) { const x = r.rect[0] + 0.3, z = r.rect[1] + 0.3; ball('gf', white, x, z, P.altura - 0.02, 0.07); ball('gf', rojo, x + 0.05, z + 0.05, P.altura - 0.06, 0.009); }
+  const lv = m.PB.ambientes.find(r => /lavadero/i.test(r.nombre || r.tipo));
+  if (lv) { const [, b, c] = lv.rect; box('gf', steel, c - 0.2, b + 0.35, c - 0.1, b + 0.85, 1.2, 1.9); box('gf', black, c - 0.21, b + 0.42, c - 0.2, b + 0.78, 1.45, 1.6); box('gf', dark, c - 0.45, b + 1.0, c - 0.1, b + 1.45, 0, 0.5, { solid: true }); }
+}
+function verCamara(i) {
+  if (i === null) { cctv = null; camera.fov = fov0; }
+  else { if (mode !== 'proy') setMode('proy'); drone = false; view = 'all'; sync(); cctv = (i + cams.length) % cams.length; camera.fov = 88; }
+  camera.updateProjectionMatrix(); document.body.classList.toggle('cam', cctv !== null);
+  if (cctv !== null) $('camname').textContent = `● CÁMARA ${cctv + 1}/${cams.length} · ${cams[cctv].nombre}`;
+}
+function cerrarRejas(v) { rejasCerradas = v; for (const d of rejas) { d.target = v ? 0 : 1; if (!v) d.col.off = true; } $('bRejas').textContent = v ? 'Rejas: cerradas' : 'Rejas: abiertas'; $('bRejas').classList.toggle('on', v); }
+let fov0;
+$('bRejas').onclick = () => { if (mode !== 'proy') setMode('proy'); cerrarRejas(!rejasCerradas); };
+$('bCam').onclick = () => { fov0 ??= camera.fov; verCamara(cctv === null ? 0 : null); };
+$('camnext').onclick = () => verCamara(cctv + 1);
+$('camout').onclick = () => verCamara(null);
 
 /* ---------- luz ---------- */
 const sun = new THREE.DirectionalLight(0xfff0dc, 2.6); sun.position.set(14, 24, -12); sun.target.position.set(0, 0, 20);
@@ -660,7 +740,7 @@ function step(dx, dz) {
   }
 }
 /* mirar desde (mx,z) hacia (tx,tz), en coordenadas de plano */
-function look_(mx, z, y, tx, tz, pitch = -0.06) { drone = false; view = 'all'; Object.assign(me, { x: X(mx), z, y, yaw: Math.atan2(tx - mx, -(tz - z)), pitch }); sync(); }
+function look_(mx, z, y, tx, tz, pitch = -0.06) { if (cctv !== null) verCamara(null); drone = false; view = 'all'; Object.assign(me, { x: X(mx), z, y, yaw: Math.atan2(tx - mx, -(tz - z)), pitch }); sync(); }
 function lugares() {
   const { hx0, hx1, hz0, hz1, ez, hx, zs0, zs1, zm, kx, dm } = m, W = P.W, L = P.L, U = FH, q_ = m.quincho, g = m.gym;
   return {
@@ -694,6 +774,7 @@ function sync() {
   $('note').textContent = mode === 'act' ? 'Estado actual: volúmenes aproximados desde satélite y foto. Interior no relevado.' : mode === 'proy' ? 'Propuesta · medidas estimadas · demolición y estructura a revisar por un profesional' : '';
 }
 function setMode(k) {
+  if (cctv !== null) verCamara(null);
   mode = k; view = 'all'; if (k === 'cmp') { drone = true; orbit.e = 1.05; orbit.a = 0.35; orbit.d = 46; }
   else if (!drone) { const p = surfaces(me.x, me.z); if (k === 'act' || !p.length) me.y = 0; if (blocked(me.x, me.z, me.y)) { me.x = 0; me.z = -7; me.y = 0; me.yaw = PI; } }
   sync();
@@ -701,7 +782,7 @@ function setMode(k) {
 for (const k of ['act', 'proy', 'cmp']) $('m_' + k).onclick = () => setMode(k);
 function goTo(k) { if (mode !== 'proy') setMode('proy'); lugares()[k][1](); }
 $('goto').onchange = e => { const k = e.target.value; e.target.value = ''; if (k) goTo(k); };
-$('bDrone').onclick = () => { drone = !drone || mode === 'cmp'; view = 'all'; sync(); };
+$('bDrone').onclick = () => { if (cctv !== null) verCamara(null); drone = !drone || mode === 'cmp'; view = 'all'; sync(); };
 for (const [id, v] of [['bPB', 'gf'], ['bPA', 'uf']]) $(id).onclick = () => { if (mode !== 'proy') setMode('proy'); if (!drone) { drone = true; view = v; orbit.e = 1.25; orbit.a = 0; orbit.d = 36; } else view = view === v ? 'all' : v; sync(); };
 $('bNight').onclick = () => setNight(!night);
 $('bQual').onclick = () => setQuality((q + 1) % 3);
@@ -853,7 +934,8 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.05); t += dt;
   const fwd = -joy.y + (keys.KeyW || keys.ArrowUp || 0) - (keys.KeyS || keys.ArrowDown || 0), side = joy.x + (keys.KeyD || keys.ArrowRight || 0) - (keys.KeyA || keys.ArrowLeft || 0);
   const zc = P.L / 2;
-  if (drone) {
+  if (cctv !== null && cams[cctv]) { const c = cams[cctv], d = c.t.clone().sub(c.p).normalize(); camera.position.copy(c.p).addScaledVector(d, 0.22); camera.lookAt(c.t); }
+  else if (drone) {
     orbit.d = THREE.MathUtils.clamp(orbit.d - fwd * dt * 18, 10, 65); orbit.a += side * dt;
     camera.position.set(Math.sin(orbit.a) * Math.cos(orbit.e) * orbit.d, Math.sin(orbit.e) * orbit.d, zc - Math.cos(orbit.a) * Math.cos(orbit.e) * orbit.d); camera.lookAt(0, 1, zc);
   } else {
@@ -869,7 +951,7 @@ function frame() {
     else if (d.slide) d.mesh.position.x = d.baseX + (d.dir || 1) * d.dist * d.open; else d.grp.rotation.y = d.base + d.open * 1.65;
     if (!d.target && blocked(me.x, me.z, me.y)) d.col.off = true;
   }
-  near = drone ? null : nearest();
+  near = drone || cctv !== null ? null : nearest();
   $('act').style.display = near ? 'block' : 'none'; if (near) $('act').textContent = (near.target ? 'Cerrar ' : 'Abrir ') + near.label;
   $('where').textContent = drone ? 'Arrastrá para girar · círculo: acercar' : roomName();
   waveTex.offset.set(t * 0.03, t * 0.021);
@@ -884,4 +966,4 @@ if (first.err.length) { P = { ...DEF }; ORIGEN = {}; build(); }
 for (const [k, [n]] of Object.entries(lugares())) $('goto').add(new Option(n, k));
 await Promise.all([loadSky('day'), loadSky('night'), ...jobs]);
 setNight(false); setQuality(1); goTo('calle'); renderer.setAnimationLoop(frame); $('load').remove();
-window.sim = { colliders, surfaces, doors, me, blocked, goTo, setMode, setNight, aplicar, showPlan, medirEn, get m() { return m; }, get P() { return P; }, get FH() { return FH; }, orbit, drone: v => { drone = v; sync(); }, view: v => { view = v; sync(); } };
+window.sim = { verCamara, cerrarRejas, get cams() { return cams; }, get rejas() { return rejas; }, colliders, surfaces, doors, me, blocked, goTo, setMode, setNight, aplicar, showPlan, medirEn, get m() { return m; }, get P() { return P; }, get FH() { return FH; }, orbit, drone: v => { drone = v; sync(); }, view: v => { view = v; sync(); } };
